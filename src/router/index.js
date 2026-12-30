@@ -21,6 +21,12 @@ const routes = [
         meta: { title: '数据看板', icon: 'Odometer', roles: ['stock', 'purchase', 'sale', 'test'] }
       },
       {
+        path: 'agent',
+        name: 'Agent',
+        component: () => import('@/views/AgentView.vue'),
+        meta: { title: '业务智能体', icon: 'MagicStick', roles: ['stock', 'purchase', 'sale', 'test'] }
+      },
+      {
         path: 'warehouse',
         name: 'Warehouse',
         component: () => import('@/views/WarehouseView.vue'),

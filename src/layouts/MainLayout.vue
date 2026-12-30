@@ -121,7 +121,7 @@ const allMenus = router.getRoutes()
 
 const menus = computed(() => allMenus.filter(m => m.roles.includes(store.currentRole)))
 // 横幅中突出显示该角色的"主责模块"（不含看板/系统说明等公共页）
-const roleModules = computed(() => menus.value.filter(m => !['/dashboard', '/about'].includes(m.path)))
+const roleModules = computed(() => menus.value.filter(m => !['/dashboard', '/about', '/agent'].includes(m.path)))
 
 function onRoleChange(key) {
   const res = store.switchAccount(key)

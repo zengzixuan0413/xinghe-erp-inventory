@@ -47,7 +47,7 @@
 
 ## 三、技术栈
 
-Vue 3 + Vite + Element Plus + Pinia + Vue Router + ECharts + WorkBuddy Cloud SDK。
+Vue 3 + Vite + Element Plus + Pinia + Vue Router + ECharts + WorkBuddy Cloud SDK（云端共享快照与免密钥大模型能力）。
 
 所有单据、库存计算、上架/发货规则、报表口径和业务校验集中在 `src/stores/erp.js` 的 Pinia 引擎中，页面 `.vue` 只负责展示与交互，保证各角色面对同一套数据定义。
 
@@ -133,3 +133,13 @@ erp-inventory-frontend/
 │   └── views/             # 各功能页面（一个 .vue 文件对应一个页面）
 └── tmp/                   # 自检脚本与验证产物（不参与系统运行）
 ```
+
+---
+
+## 十、业务智能体助手
+
+系统内置「业务智能体」页面（`src/views/AgentView.vue` + `src/utils/erpAgent.js`），把 AI 研判直接嵌入业务流程：
+
+- **实时数据接入**：从 Pinia 引擎读取库存六项口径、预警与补货建议、采购台账与逾期跟催、销售履约与退货红冲、待办调拨单、操作日志和同步状态，生成与界面完全同源的数据快照，不编造业务数字。
+- **云端大模型 + 本地规则双模式**：线上域名走 WorkBuddy Cloud SDK 的免密钥 `cloud.llm` 流式对话（`models.list()` 动态选取可用模型、首条 `system` 约束、应用自有 `conversationId` 与中断控制）；本机预览或网络/限流异常时自动降级为本地规则研判，答辩演示不中断，并清晰提示切换原因。
+- **只读安全边界**：只做数据研判与操作建议，不直接改写任何业务数据；模型输出以纯文本渲染，不执行代码或拼接数据库操作；按当前角色过滤快捷跳转入口。
