@@ -1,0 +1,88 @@
+:root {
+  --brand: #1677ff;
+  --bg: #f0f2f5;
+  --card-radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: #303133;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #1f2937;
+}
+.page-desc {
+  font-size: 13px;
+  color: #8a94a6;
+  margin: 0 0 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 2px;
+}
+.stat-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stat-value { font-size: 26px; font-weight: 800; line-height: 1.1; color: #1f2937; }
+.stat-label { font-size: 13px; color: #909399; margin-top: 4px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.toolbar .spacer { flex: 1; }
+
+.mt16 { margin-top: 16px; }
+.mb16 { margin-bottom: 16px; }
+
+.el-table { border-radius: 8px; }
+.el-table .el-input-number { flex-shrink: 0; }
+.el-card { border-radius: var(--card-radius) !important; border: none !important; box-shadow: 0 1px 4px rgba(0,0,0,.06) !important; }
+
+.flow-step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #eef1f5;
+}
+.flow-step .num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* 单据打印：只显示 .print-only 区域，可在打印对话框中选择“另存为 PDF” */
+.print-only { display: none; }
+.print-only h1 { font-size: 22px; text-align: center; margin: 0 0 20px; }
+.print-meta { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-bottom: 18px; }
+.print-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.print-table th, .print-table td { border: 1px solid #333; padding: 10px 12px; text-align: left; }
+.print-table th { background: #f5f5f5; width: 110px; }
+.print-sign { margin-top: 50px; font-size: 13px; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-only, .print-only * { visibility: visible !important; }
+  .print-only { display: block !important; position: absolute; left: 0; top: 0; width: 100%; padding: 20px; background: #fff; }
+  .el-overlay, .el-dialog, .el-message, .el-notification { display: none !important; }
+  @page { margin: 20mm; }
+}
